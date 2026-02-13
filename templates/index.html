@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Medical JSON Accuracy Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f2f5;
+  --white:#ffffff;
+  --surface:#f7f8fa;
+  --border:#e2e6ed;
+  --teal:#0a7b6c;
+  --teal-light:#e6f4f1;
+  --teal-mid:#178c7d;
+  --navy:#0e2233;
+  --navy-mid:#1a3348;
+  --red:#c0392b;
+  --red-light:#fdf0ee;
+  --orange:#d35400;
+  --orange-light:#fef5ed;
+  --amber:#c8860a;
+  --amber-light:#fefaed;
+  --green:#1a7a4a;
+  --green-light:#eaf7f0;
+  --blue:#1a5fa8;
+  --blue-light:#eaf1fb;
+  --muted:#7a8a99;
+  --text:#1a2530;
+  --text-mid:#3a4a5a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;min-height:100vh}
+
+/* ── Header ── */
+.app-header{
+  background:var(--navy);
+  padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{
+  width:32px;height:32px;border-radius:6px;
+  background:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.logo-text{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#fff;letter-spacing:.04em}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
+.header-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal);
+  border:1px solid rgba(10,123,108,.5);padding:4px 10px;border-radius:3px;
+}
+
+/* ── Layout ── */
+.main{max-width:1180px;margin:0 auto;padding:36px 24px 80px}
+
+/* ── Section heading ── */
+.sh{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.sh::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── Upload zone ── */
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;animation:slideUp .5s ease both}
+@media(max-width:600px){.upload-grid{grid-template-columns:1fr}}
+
+.upload-card{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:box-shadow .2s;
+}
+.upload-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.uc-header{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.uc-dot{width:8px;height:8px;border-radius:50%}
+.uc-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.uc-badge{
+  margin-left:auto;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:3px;font-weight:600;
+}
+.gt .uc-dot{background:var(--teal)}
+.gt .uc-label{color:var(--teal)}
+.gt .uc-badge{background:var(--teal-light);color:var(--teal)}
+.pred .uc-dot{background:var(--blue)}
+.pred .uc-label{color:var(--blue)}
+.pred .uc-badge{background:var(--blue-light);color:var(--blue)}
+
+.drop-zone{
+  padding:28px 22px;text-align:center;cursor:pointer;position:relative;
+  transition:background .15s;
+}
+.drop-zone:hover,.drop-zone.drag-over{background:var(--surface)}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dz-icon{font-size:30px;margin-bottom:10px}
+.dz-text{font-size:12px;color:var(--muted);line-height:1.7}
+.dz-text strong{color:var(--text-mid)}
+.file-pill{
+  display:none;margin:0 18px 14px;
+  padding:7px 12px;border-radius:5px;font-size:11px;font-family:'IBM Plex Mono',monospace;
+  word-break:break-all;
+}
+.gt .file-pill{background:var(--teal-light);color:var(--teal);border:1px solid rgba(10,123,108,.2)}
+.pred .file-pill{background:var(--blue-light);color:var(--blue);border:1px solid rgba(26,95,168,.2)}
+
+/* ── Buttons ── */
+.btn-row{display:flex;justify-content:center;gap:12px;margin-bottom:36px;animation:slideUp .5s .1s ease both}
+.btn{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;padding:12px 36px;
+  border:none;border-radius:6px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--teal-mid);box-shadow:0 4px 16px rgba(10,123,108,.3);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-secondary{background:var(--white);color:var(--text-mid);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--surface)}
+
+/* ── Spinner ── */
+.spinner{
+  display:none;width:13px;height:13px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  animation:spin .6s linear infinite;
+}
+
+/* ── Error ── */
+.error-box{
+  display:none;background:var(--red-light);border:1px solid rgba(192,57,43,.25);
+  border-radius:8px;padding:12px 16px;color:var(--red);font-size:12px;margin-bottom:24px;
+}
+
+/* ── Results ── */
+#results{display:none;animation:slideUp .4s ease both}
+
+/* ── Score row ── */
+.score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+@media(max-width:700px){.score-row{grid-template-columns:repeat(2,1fr)}}
+
+.score-card{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:20px 18px;position:relative;overflow:hidden;
+}
+.score-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.score-card.teal::after{background:var(--teal)}
+.score-card.blue::after{background:var(--blue)}
+.score-card.navy::after{background:var(--navy)}
+.score-card.amber::after{background:var(--amber)}
+.sc-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
+.sc-value{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;line-height:1;color:var(--navy)}
+.sc-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.sc-badge{
+  display:inline-block;font-size:9px;font-family:'IBM Plex Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-top:6px;font-weight:600;
+}
+.badge-ok{background:var(--green-light);color:var(--green)}
+.badge-warn{background:var(--amber-light);color:var(--amber)}
+.badge-bad{background:var(--red-light);color:var(--red)}
+
+/* ── Gauge row ── */
+.gauge-row{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:22px 24px;margin-bottom:28px;
+}
+.gauge-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:16px}
+.gauge-track{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;margin-bottom:10px;position:relative}
+.gauge-bar{height:100%;border-radius:5px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.gauge-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.gauge-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:11px}
+.gl-item{display:flex;align-items:center;gap:6px;color:var(--text-mid)}
+.gl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── Section breakdown ── */
+.section-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px}
+.sec-card{
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.sec-ring{flex-shrink:0}
+.sec-info{}
+.sec-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.sec-stat{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.sec-pct{font-size:18px;font-weight:700;font-family:'Playfair Display',serif}
+
+/* ── Severity summary ── */
+.sev-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.sev-card{
+  border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:12px;
+  border:1px solid transparent;
+}
+.sev-card.critical{background:var(--red-light);border-color:rgba(192,57,43,.2)}
+.sev-card.high{background:var(--orange-light);border-color:rgba(211,84,0,.2)}
+.sev-card.medium{background:var(--amber-light);border-color:rgba(200,134,10,.2)}
+.sev-icon{font-size:22px}
+.sev-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;font-weight:600}
+.sev-count{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1}
+.sev-card.critical .sev-label,.sev-card.critical .sev-count{color:var(--red)}
+.sev-card.high .sev-label,.sev-card.high .sev-count{color:var(--orange)}
+.sev-card.medium .sev-label,.sev-card.medium .sev-count{color:var(--amber)}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid var(--border);overflow-x:auto}
+.tab-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;
+  padding:10px 18px 12px;background:none;border:none;color:var(--muted);
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:7px;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+.tc{
+  font-size:9px;padding:1px 6px;border-radius:10px;font-weight:600;
+  background:var(--bg);
+}
+.tab-btn.active .tc{background:var(--teal-light);color:var(--teal)}
+.tab-btn.tab-critical .tc{background:var(--red-light);color:var(--red)}
+.tab-btn.tab-high .tc{background:var(--orange-light);color:var(--orange)}
+
+/* ── Table ── */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.table-wrap{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{
+  padding:10px 14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-family:'IBM Plex Mono',monospace;font-weight:500;
+  background:var(--surface);border-bottom:1px solid var(--border);text-align:left;
+}
+.data-table td{
+  padding:11px 14px;border-bottom:1px solid var(--surface);vertical-align:top;
+  line-height:1.5;
+}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--surface)}
+
+.key-cell{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--navy-mid);
+  max-width:260px;word-break:break-word;
+}
+.val-cell{font-family:'IBM Plex Mono',monospace;font-size:11px;word-break:break-word;max-width:200px}
+.val-gt{color:var(--teal)}
+.val-pred-ok{color:var(--text-mid)}
+.val-pred-bad{color:var(--red)}
+.val-missing{color:var(--muted);font-style:italic}
+
+.sev-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9px;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;
+  text-transform:uppercase;padding:2px 8px;border-radius:3px;font-weight:600;
+  white-space:nowrap;
+}
+.sev-critical{background:var(--red-light);color:var(--red)}
+.sev-high{background:var(--orange-light);color:var(--orange)}
+.sev-medium{background:var(--amber-light);color:var(--amber)}
+
+.status-pill{
+  display:inline-block;font-size:9px;font-family:'IBM Plex Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;font-weight:600;
+}
+.s-exact{background:var(--green-light);color:var(--green)}
+.s-norm{background:var(--teal-light);color:var(--teal)}
+.s-fuzzy{background:var(--blue-light);color:var(--blue)}
+.s-miss{background:var(--red-light);color:var(--red)}
+.s-extra{background:var(--amber-light);color:var(--amber)}
+
+.icd-warn{
+  display:block;margin-top:4px;font-size:9px;color:var(--red);
+  font-family:'IBM Plex Mono',monospace;
+}
+
+.section-tag{
+  font-size:9px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted);padding:1px 5px;
+  background:var(--bg);border-radius:3px;white-space:nowrap;
+}
+
+.sim-bar{
+  display:flex;align-items:center;gap:6px;margin-top:4px;
+}
+.sim-track{width:60px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.sim-fill{height:100%;border-radius:2px}
+
+.empty-state{text-align:center;padding:48px;color:var(--muted);font-size:12px}
+.empty-icon{font-size:36px;margin-bottom:8px}
+
+.norm-reason{display:block;font-size:9px;color:var(--teal);font-family:'IBM Plex Mono',monospace;margin-top:3px}
+.skip-notice{
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  padding:10px 14px;font-size:11px;color:var(--muted);margin-bottom:28px;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ── Animations ── */
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SVG ring ── */
+.ring-svg{width:48px;height:48px}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">
+    <div class="logo-icon">⚕</div>
+    <div>
+      <div class="logo-text">MedJSON Analyzer</div>
+      <div class="logo-sub">Medical Document Accuracy Engine</div>
+    </div>
+  </div>
+  <div class="header-badge">CMN · 719A · PA Forms</div>
+</header>
+
+<main class="main">
+
+  <!-- Upload -->
+  <div class="sh">Document Upload</div>
+  <div class="upload-grid">
+    <div class="upload-card gt">
+      <div class="uc-header">
+        <span class="uc-dot"></span>
+        <span class="uc-label">Ground Truth</span>
+        <span class="uc-badge">Amended / Verified</span>
+      </div>
+      <div class="drop-zone" id="dropGT">
+        <input type="file" id="fileGT" accept=".json"/>
+        <div class="dz-icon">📋</div>
+        <div class="dz-text"><strong>Drop Ground Truth JSON</strong><br/>The verified / amended reference file</div>
+      </div>
+      <div class="file-pill gt" id="nameGT"></div>
+    </div>
+    <div class="upload-card pred">
+      <div class="uc-header">
+        <span class="uc-dot"></span>
+        <span class="uc-label">Predicted Output</span>
+        <span class="uc-badge">AI Extracted</span>
+      </div>
+      <div class="drop-zone" id="dropPred">
+        <input type="file" id="filePred" accept=".json"/>
+        <div class="dz-icon">🔬</div>
+        <div class="dz-text"><strong>Drop Predicted JSON</strong><br/>The AI / OCR extracted file to evaluate</div>
+      </div>
+      <div class="file-pill pred" id="namePred"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btnCompare" disabled>
+      <span class="spinner" id="spinner"></span>
+      <span id="btnText">⚕ Analyze Accuracy</span>
+    </button>
+    <button class="btn btn-secondary" id="btnReset" style="display:none">↺ Reset</button>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <!-- Score cards -->
+    <div class="sh">Accuracy Overview</div>
+    <div class="score-row" id="scoreRow"></div>
+
+    <!-- Gauge -->
+    <div class="gauge-row">
+      <div class="gauge-title">Field Match Breakdown</div>
+      <div class="gauge-track">
+        <div class="gauge-bar" id="gaugeBar" style="width:0%"></div>
+      </div>
+      <div class="gauge-labels">
+        <span id="gaugeLeft">0%</span>
+        <span id="gaugeRight">Weighted Accuracy</span>
+      </div>
+      <div class="gauge-legend">
+        <div class="gl-item"><span class="gl-dot" style="background:var(--green)"></span>Exact match</div>
+        <div class="gl-item"><span class="gl-dot" style="background:var(--teal)"></span>Normalized match (ICD-10 / date / phone)</div>
+        <div class="gl-item"><span class="gl-dot" style="background:var(--blue)"></span>Fuzzy match ≥85%</div>
+        <div class="gl-item"><span class="gl-dot" style="background:var(--red)"></span>Mismatch / Missing</div>
+      </div>
+    </div>
+
+    <!-- Severity summary -->
+    <div class="sh">Issues by Severity</div>
+    <div class="sev-row" id="sevRow"></div>
+
+    <!-- Section breakdown -->
+    <div class="sh">Section-Level Accuracy</div>
+    <div class="section-grid" id="sectionGrid"></div>
+
+    <!-- Skip notice -->
+    <div class="skip-notice">
+      ℹ️ <span><strong>raw_textract_data</strong> section skipped — contains noisy OCR metadata not relevant to clinical accuracy.</span>
+    </div>
+
+    <!-- Detail tabs -->
+    <div class="sh">Field-Level Detail</div>
+    <div class="tabs" id="tabBar"></div>
+    <div id="tabPanels"></div>
+
+  </div>
+
+</main>
+
+<script>
+const fileGT   = document.getElementById('fileGT');
+const filePred = document.getElementById('filePred');
+const nameGT   = document.getElementById('nameGT');
+const namePred = document.getElementById('namePred');
+const btnCompare = document.getElementById('btnCompare');
+const btnReset   = document.getElementById('btnReset');
+const spinner  = document.getElementById('spinner');
+const btnText  = document.getElementById('btnText');
+const errorBox = document.getElementById('errorBox');
+const results  = document.getElementById('results');
+
+let gtFile = null, predFile = null;
+
+function setFile(which, file) {
+  if (which === 'gt') {
+    gtFile = file;
+    nameGT.textContent = '✓ ' + file.name;
+    nameGT.style.display = 'block';
+  } else {
+    predFile = file;
+    namePred.textContent = '✓ ' + file.name;
+    namePred.style.display = 'block';
+  }
+  btnCompare.disabled = !(gtFile && predFile);
+}
+
+fileGT.addEventListener('change',   () => fileGT.files[0]   && setFile('gt', fileGT.files[0]));
+filePred.addEventListener('change', () => filePred.files[0] && setFile('pred', filePred.files[0]));
+
+['dropGT','dropPred'].forEach(id => {
+  const el = document.getElementById(id);
+  const which = id === 'dropGT' ? 'gt' : 'pred';
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag-over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.classList.remove('drag-over');
+    const f = e.dataTransfer.files[0];
+    if (f) setFile(which, f);
+  });
+});
+
+btnReset.addEventListener('click', () => {
+  gtFile = predFile = null;
+  [nameGT, namePred].forEach(el => { el.textContent=''; el.style.display='none'; });
+  fileGT.value = ''; filePred.value = '';
+  btnCompare.disabled = true;
+  btnReset.style.display = 'none';
+  results.style.display = 'none';
+  errorBox.style.display = 'none';
+});
+
+btnCompare.addEventListener('click', async () => {
+  errorBox.style.display = 'none';
+  results.style.display = 'none';
+  spinner.style.display = 'inline-block';
+  btnText.textContent = 'Analyzing…';
+  btnCompare.disabled = true;
+
+  const fd = new FormData();
+  fd.append('ground_truth', gtFile);
+  fd.append('predicted', predFile);
+
+  try {
+    const res  = await fetch('/compare', { method:'POST', body:fd });
+    const data = await res.json();
+    if (data.error) {
+      errorBox.textContent = '⚠ ' + data.error;
+      errorBox.style.display = 'block';
+    } else {
+      render(data);
+      results.style.display = 'block';
+      btnReset.style.display = 'flex';
+      setTimeout(() => animateGauge(data.summary.weighted_accuracy), 150);
+    }
+  } catch(e) {
+    errorBox.textContent = '⚠ Network error: ' + e.message;
+    errorBox.style.display = 'block';
+  } finally {
+    spinner.style.display = 'none';
+    btnText.textContent = '⚕ Analyze Accuracy';
+    btnCompare.disabled = !(gtFile && predFile);
+  }
+});
+
+function animateGauge(pct) {
+  const bar  = document.getElementById('gaugeBar');
+  const left = document.getElementById('gaugeLeft');
+  // Color gradient based on score
+  const color = pct >= 90 ? 'var(--green)' : pct >= 75 ? 'var(--teal)' : pct >= 60 ? 'var(--amber)' : 'var(--red)';
+  bar.style.background = color;
+  bar.style.width = pct + '%';
+  left.textContent = pct + '%';
+}
+
+function scoreBadge(pct) {
+  if (pct >= 95) return '<span class="sc-badge badge-ok">Excellent</span>';
+  if (pct >= 80) return '<span class="sc-badge badge-warn">Good</span>';
+  return '<span class="sc-badge badge-bad">Needs Review</span>';
+}
+
+function render(data) {
+  const s = data.summary;
+  const ss = data.section_stats;
+  const d = data.details;
+
+  // ── Score cards ──
+  document.getElementById('scoreRow').innerHTML = `
+    <div class="score-card teal">
+      <div class="sc-label">Weighted Accuracy</div>
+      <div class="sc-value">${s.weighted_accuracy}%</div>
+      <div class="sc-sub">Critical fields ×3 weight</div>
+      ${scoreBadge(s.weighted_accuracy)}
+    </div>
+    <div class="score-card blue">
+      <div class="sc-label">Clinical Accuracy</div>
+      <div class="sc-value">${s.clinical_accuracy}%</div>
+      <div class="sc-sub">Exact + normalized matches</div>
+    </div>
+    <div class="score-card navy">
+      <div class="sc-label">Exact Accuracy</div>
+      <div class="sc-value">${s.exact_accuracy}%</div>
+      <div class="sc-sub">${s.exact_matches}/${s.total_gt_keys} fields identical</div>
+    </div>
+    <div class="score-card amber">
+      <div class="sc-label">Fuzzy Accuracy</div>
+      <div class="sc-value">${s.fuzzy_accuracy}%</div>
+      <div class="sc-sub">Incl. ≥85% similarity</div>
+    </div>
+  `;
+
+  // ── Severity row ──
+  const sv = s.severity_breakdown;
+  document.getElementById('sevRow').innerHTML = `
+    <div class="sev-card critical">
+      <div class="sev-icon">🔴</div>
+      <div><div class="sev-label">Critical Issues</div><div class="sev-count">${sv.critical || 0}</div><div style="font-size:10px;color:var(--red);margin-top:2px">ICD codes, NPI, diagnosis</div></div>
+    </div>
+    <div class="sev-card high">
+      <div class="sev-icon">🟠</div>
+      <div><div class="sev-label">High Issues</div><div class="sev-count">${sv.high || 0}</div><div style="font-size:10px;color:var(--orange);margin-top:2px">Patient name, phone, address</div></div>
+    </div>
+    <div class="sev-card medium">
+      <div class="sev-icon">🟡</div>
+      <div><div class="sev-label">Medium Issues</div><div class="sev-count">${sv.medium || 0}</div><div style="font-size:10px;color:var(--amber);margin-top:2px">City, state, headers</div></div>
+    </div>
+  `;
+
+  // ── Section grid ──
+  const secHTML = Object.entries(ss).map(([name, stat]) => {
+    const pct = stat.accuracy;
+    const col = pct === 100 ? '#1a7a4a' : pct >= 80 ? '#0a7b6c' : pct >= 60 ? '#c8860a' : '#c0392b';
+    const r = 18, circ = 2 * Math.PI * r;
+    const dash = (pct / 100) * circ;
+    return `<div class="sec-card">
+      <svg class="ring-svg" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="#e2e6ed" stroke-width="3"/>
+        <circle cx="24" cy="24" r="${r}" fill="none" stroke="${col}" stroke-width="3"
+          stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${circ/4}" stroke-linecap="round"/>
+      </svg>
+      <div class="sec-info">
+        <div class="sec-name">${name}</div>
+        <div class="sec-pct" style="color:${col}">${pct}%</div>
+        <div class="sec-stat">${stat.correct||stat.total}/${stat.total} fields</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('sectionGrid').innerHTML = secHTML;
+
+  // ── Tabs ──
+  const tabs = [
+    { id:'mismatches',  label:'Mismatches',       rows:d.mismatches,          type:'mismatch',   cls:'tab-critical' },
+    { id:'missing',     label:'Missing Fields',    rows:d.missing_keys,        type:'missing',    cls:'tab-high' },
+    { id:'normalized',  label:'Normalized Match',  rows:d.normalized_matches,  type:'normalized', cls:'' },
+    { id:'fuzzy',       label:'Fuzzy Match',       rows:d.fuzzy_matches,       type:'fuzzy',      cls:'' },
+    { id:'exact',       label:'Exact Match',       rows:d.exact_matches,       type:'exact',      cls:'' },
+    { id:'extra',       label:'Extra Keys',        rows:d.extra_keys,          type:'extra',      cls:'' },
+  ];
+
+  const tabBar = document.getElementById('tabBar');
+  const panels = document.getElementById('tabPanels');
+  tabBar.innerHTML = ''; panels.innerHTML = '';
+
+  tabs.forEach((t, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn ' + t.cls + (i===0?' active':'');
+    btn.dataset.tab = t.id;
+    btn.innerHTML = `${t.label} <span class="tc">${t.rows.length}</span>`;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+t.id).classList.add('active');
+    });
+    tabBar.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'tab-panel' + (i===0?' active':'');
+    panel.id = 'panel-' + t.id;
+    panel.innerHTML = buildTable(t.type, t.rows);
+    panels.appendChild(panel);
+  });
+}
+
+function sevPill(s) {
+  const icons = {critical:'🔴',high:'🟠',medium:'🟡'};
+  return `<span class="sev-pill sev-${s}">${icons[s]||''} ${s}</span>`;
+}
+
+function simBar(sim) {
+  const col = sim>=95?'var(--green)':sim>=85?'var(--teal)':sim>=70?'var(--amber)':'var(--red)';
+  return `<div class="sim-bar"><div class="sim-track"><div class="sim-fill" style="width:${sim}%;background:${col}"></div></div><span style="font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace">${sim}%</span></div>`;
+}
+
+function esc(v) {
+  if(v===null||v===undefined) return '<span class="val-missing">—</span>';
+  return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildTable(type, rows) {
+  if (!rows || rows.length === 0)
+    return `<div class="table-wrap"><div class="empty-state"><div class="empty-icon">✓</div>No entries in this category</div></div>`;
+
+  let head, rowFn;
+
+  if (type === 'exact') {
+    head = ['Field Path','Section','Value','Severity','Status'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell val-gt">${esc(r.ground_truth)}</td>
+      <td>${sevPill(r.severity)}</td>
+      <td><span class="status-pill s-exact">✓ Exact</span></td>`;
+  } else if (type === 'normalized') {
+    head = ['Field Path','Section','Ground Truth','Predicted','Normalization','Severity'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell val-gt">${esc(r.ground_truth)}</td>
+      <td class="val-cell val-pred-ok">${esc(r.predicted)}</td>
+      <td><span class="status-pill s-norm">≈ Normalized</span>${r.match_reason?`<span class="norm-reason">${esc(r.match_reason)}</span>`:''}</td>
+      <td>${sevPill(r.severity)}</td>`;
+  } else if (type === 'fuzzy') {
+    head = ['Field Path','Section','Ground Truth','Predicted','Similarity','Severity'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell val-gt">${esc(r.ground_truth)}</td>
+      <td class="val-cell" style="color:var(--blue)">${esc(r.predicted)}</td>
+      <td>${simBar(r.similarity||0)}</td>
+      <td>${sevPill(r.severity)}</td>`;
+  } else if (type === 'mismatch') {
+    head = ['Field Path','Section','Ground Truth','Predicted','Similarity','Severity'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell val-gt">${esc(r.ground_truth)}</td>
+      <td class="val-cell val-pred-bad">${esc(r.predicted)}${r.icd_warning?`<span class="icd-warn">⚕ ${esc(r.icd_warning)}</span>`:''}</td>
+      <td>${simBar(r.similarity||0)}</td>
+      <td>${sevPill(r.severity)}</td>`;
+  } else if (type === 'missing') {
+    head = ['Field Path','Section','Expected Value','Severity'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell val-missing">${esc(r.ground_truth)}</td>
+      <td>${sevPill(r.severity)}</td>`;
+  } else { // extra
+    head = ['Field Path','Section','Predicted Value','Severity'];
+    rowFn = r => `
+      <td class="key-cell">${esc(r.key)}</td>
+      <td><span class="section-tag">${esc(r.section)}</span></td>
+      <td class="val-cell" style="color:var(--amber)">${esc(r.predicted)}</td>
+      <td>${sevPill(r.severity)}</td>`;
+  }
+
+  return `<div class="table-wrap">
+    <table class="data-table">
+      <thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r=>`<tr>${rowFn(r)}</tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+</script>
+</body>
+</html>
