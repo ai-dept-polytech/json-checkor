@@ -1,6 +1,7 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_file
 import json
 import re
+import io
 from difflib import SequenceMatcher
 
 app = Flask(__name__)
@@ -334,17 +335,85 @@ def compare():
         return jsonify({"error": "Both files are required."}), 400
 
     try:
-        gt_data = json.load(request.files["ground_truth"])
+        gt_data = json.loads(request.files["ground_truth"].read().decode('utf-8'), strict=False)
     except Exception as e:
         return jsonify({"error": f"Invalid Ground Truth JSON: {e}"}), 400
 
     try:
-        pred_data = json.load(request.files["predicted"])
+        pred_data = json.loads(request.files["predicted"].read().decode('utf-8'), strict=False)
     except Exception as e:
         return jsonify({"error": f"Invalid Predicted JSON: {e}"}), 400
 
     result = compare_medical_json(gt_data, pred_data)
     return jsonify(result)
+
+
+@app.route("/bulk_compare", methods=["POST"])
+def bulk_compare():
+    files = request.files.getlist("files")
+    if not files:
+        return jsonify({"error": "No files uploaded."}), 400
+
+    # Sort files into categories
+    gt_files = {}
+    pred_files = {}
+
+    for f in files:
+        filename = f.filename
+        if not filename.lower().endswith(".json"):
+            continue
+
+        # Look for Ground Truth first: Output - ID - Amended.json
+        # Case insensitive, handles optional spaces around dashes
+        gt_match = re.search(r"Output\s*-\s*(.*?)\s*(?:-\s*)?Amended", filename, re.IGNORECASE)
+        if gt_match:
+            doc_id = gt_match.group(1).strip()
+            gt_files[doc_id] = f
+        else:
+            # Predicted: Output - ID.json
+            pred_match = re.search(r"Output\s*-\s*(.*?)\.json", filename, re.IGNORECASE)
+            if pred_match:
+                doc_id = pred_match.group(1).strip()
+                pred_files[doc_id] = f
+
+    results = {}
+    missing_pairs = []
+
+    all_ids = set(gt_files.keys()) | set(pred_files.keys())
+
+    for doc_id in sorted(all_ids):
+        if doc_id in gt_files and doc_id in pred_files:
+            try:
+                # Read and decode to use strict=False with loads
+                gt_content = gt_files[doc_id].read().decode('utf-8')
+                pred_content = pred_files[doc_id].read().decode('utf-8')
+                gt_data = json.loads(gt_content, strict=False)
+                pred_data = json.loads(pred_content, strict=False)
+                comparison = compare_medical_json(gt_data, pred_data)
+                results[doc_id] = comparison
+            except Exception as e:
+                results[doc_id] = {"error": str(e)}
+        else:
+            missing_pairs.append(doc_id)
+
+    # Calculate overall summary
+    total_docs = len(results)
+    if total_docs > 0:
+        avg_weighted = round(sum(r["summary"]["weighted_accuracy"] for r in results.values() if "summary" in r) / total_docs, 2)
+        avg_clinical = round(sum(r["summary"]["clinical_accuracy"] for r in results.values() if "summary" in r) / total_docs, 2)
+    else:
+        avg_weighted = 0
+        avg_clinical = 0
+
+    return jsonify({
+        "overall_summary": {
+            "total_documents": total_docs,
+            "average_weighted_accuracy": avg_weighted,
+            "average_clinical_accuracy": avg_clinical,
+            "missing_pairs": missing_pairs
+        },
+        "results": results
+    })
 
 
 if __name__ == "__main__":

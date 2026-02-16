@@ -1,0 +1,1483 @@
+{
+  "document_classification": {
+    "document_type": "CMN",
+    "confidence": 0.95,
+    "reasoning": "The document contains explicit certification language and structured form-like fields typical of a Certificate of Medical Necessity. Page 2 includes a 'Prior Authorization Request' and a 'Justification' for medical equipment, which are strong indicators of CMN. There are no clinical progress notes or narrative of clinical encounters present.",
+    "cpn_indicators": [],
+    "cmn_indicators": [
+      "Prior Authorization Request",
+      "Justification for equipment",
+      "Certification of medical necessity"
+    ],
+    "key_phrases": [
+      "Prior Authorization Request",
+      "Justification LEFT Fort PAIN DIFFICULTY WACKING Moxtons",
+      "I CERTIFY THAT THE SERVICES REQUESTED ARE MEDICALLY INDICATED"
+    ],
+    "cmn_pages": [
+      2
+    ],
+    "cpn_pages": []
+  },
+  "extracted_fields": {
+    "patient": {
+      "last_name": "Graterol Albarran",
+      "first_name": "Beatriz Delcarmen",
+      "middle_name": "Carmen",
+      "gender": "F",
+      "dob": "04/01/1975",
+      "address": "4027 13th ST NW APT # 103",
+      "city": "Washington",
+      "state": "DC",
+      "postal_code": "20011",
+      "phone_number": "202 807 7244"
+    },
+    "ordering_doctor": {
+      "title": "Dr.",
+      "last_name": "Chin",
+      "first_name": "April",
+      "phone_number": "202 469 4699",
+      "address": "3020 14ths! NW",
+      "city": "Washington",
+      "state": "DC",
+      "postal_code": "20009",
+      "npi": "1740467208"
+    },
+    "equipments": [
+      {
+        "name": "One Tall Preumation CAM",
+        "diagnosis_code": "G57-62",
+        "time_required": "3 Months"
+      },
+      {
+        "name": "Walker",
+        "diagnosis_code": "R26.2"
+      }
+    ],
+    "signatures": {
+      "signature_found": true,
+      "signature_count": 2,
+      "signature_details": [
+        {
+          "page": 2,
+          "confidence": 61.036861419677734,
+          "signature_date": "01/12/2026"
+        },
+        {
+          "page": 2,
+          "confidence": 40.21851348876953,
+          "signature_date": "01/12/2026"
+        }
+      ]
+    },
+    "header": {
+      "document_title": "719A Prior Authorization Request",
+      "document_format": "719A March 2017",
+      "sender_email": "service@nhmedsupply.com",
+      "sender_type": "organization",
+      "fax_transmission_datetime": "01/13/2026",
+      "fax_from": "Fax NEW COH - FHBC Medical",
+      "header_type": "fax_transmission",
+      "full_header_text": "6/1/2023 2:09 PM FROM: Fax NEW COH - FHBC Medical TO: 12022915259 PAGE: 001 OF 004"
+    },
+    "justification": {
+      "medical_necessity_statement": "LEFT Fort PAIN DIFFICULTY WACKING Moxtons NEUROMA LEFT Noot",
+      "full_justification_text": "LEFT Fort PAIN DIFFICULTY WACKING Moxtons NEUROMA LEFT Noot",
+      "justification_location_valid": true,
+      "extraction_note": "Found between 'Justification' and 'For Dental Use only' markers"
+    },
+    "Extra_Keys": [
+      {
+        "key1": "DCID Number",
+        "value1": "2495300",
+        "Reason": "Extracted from table under 'Prescribing Provider' section"
+      },
+      {
+        "key2": "Amerigroup DC #",
+        "value2": "736585482",
+        "Reason": "Extracted from key-value pairs"
+      },
+      {
+        "key3": "DC Healthcare Alliance Program Number",
+        "value3": "79463884",
+        "Reason": "Extracted from key-value pairs"
+      },
+      {
+        "key4": "Effective Date",
+        "value4": "08/01/2024",
+        "Reason": "Extracted from key-value pairs"
+      },
+      {
+        "field_name": "Zip",
+        "value": "20011",
+        "confidence": 93.79426574707031,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 93.8% confidence"
+      },
+      {
+        "field_name": "Date",
+        "value": "01/13/26",
+        "confidence": 89.57892608642578,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 89.6% confidence"
+      },
+      {
+        "field_name": "CSR Initials",
+        "value": "CHR",
+        "confidence": 93.22196960449219,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 93.2% confidence"
+      },
+      {
+        "field_name": "Address City, State, Zip",
+        "value": "3020 14ths! NW INASHINGTON DC 20009",
+        "confidence": 91.93111419677734,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 91.9% confidence"
+      },
+      {
+        "field_name": "Justification",
+        "value": "LEFT Fort PAIN DIFFICULTY WACKING Moxtons NEUROMA LEFT Noot For Dental Use only",
+        "confidence": 84.21302795410156,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 84.2% confidence"
+      },
+      {
+        "field_name": "DOB",
+        "value": "4.1.75",
+        "confidence": 93.29418182373047,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 93.3% confidence"
+      },
+      {
+        "field_name": "Beneficiary Name,",
+        "value": "Craterol Albarram Beatriz Carmen",
+        "confidence": 89.99613952636719,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 90.0% confidence"
+      },
+      {
+        "field_name": "DATE",
+        "value": "1/12/26",
+        "confidence": 86.2026596069336,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 86.2% confidence"
+      },
+      {
+        "field_name": "Primary Care Provider (PCP):",
+        "value": "A. Hayashi",
+        "confidence": 94.81385040283203,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.8% confidence"
+      },
+      {
+        "field_name": "PCP Telephone #:",
+        "value": "202-483-8196",
+        "confidence": 94.90708923339844,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.9% confidence"
+      },
+      {
+        "field_name": "Primary Dental Provider (PDP):",
+        "value": "Naima Kiburi",
+        "confidence": 95.18766784667969,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 95.2% confidence"
+      },
+      {
+        "field_name": "PDP Telephone #:",
+        "value": "844-796-2797",
+        "confidence": 94.81295013427734,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.8% confidence"
+      },
+      {
+        "field_name": "Vision:",
+        "value": "833-554-1012",
+        "confidence": 94.7621841430664,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.8% confidence"
+      },
+      {
+        "field_name": "DC Healthcare Alliance Program Number:",
+        "value": "79463884",
+        "confidence": 93.78949737548828,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 93.8% confidence"
+      },
+      {
+        "field_name": "RxGRP:",
+        "value": "RX8489",
+        "confidence": 91.47317504882812,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 91.5% confidence"
+      },
+      {
+        "field_name": "Amerigroup DC #:",
+        "value": "736585482",
+        "confidence": 95.15242767333984,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 95.2% confidence"
+      },
+      {
+        "field_name": "RxPCN:",
+        "value": "FC;",
+        "confidence": 89.04561614990234,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 89.0% confidence"
+      },
+      {
+        "field_name": "Enrollee Name:",
+        "value": "Beatriz D Graterol Albarran",
+        "confidence": 94.87308502197266,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.9% confidence"
+      },
+      {
+        "field_name": "Date of Birth:",
+        "value": "04/01/1975",
+        "confidence": 95.34681701660156,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 95.3% confidence"
+      },
+      {
+        "field_name": "Dental:",
+        "value": "833-554-1012",
+        "confidence": 94.4525146484375,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 94.5% confidence"
+      },
+      {
+        "field_name": "Effective Date:",
+        "value": "08/01/2024",
+        "confidence": 95.21292114257812,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 95.2% confidence"
+      },
+      {
+        "field_name": "RxBIN:",
+        "value": "020107;",
+        "confidence": 89.53115844726562,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 89.5% confidence"
+      },
+      {
+        "field_name": "Beat-12",
+        "value": "Ga",
+        "confidence": 83.56987762451172,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 83.6% confidence"
+      },
+      {
+        "field_name": "NOMBRES",
+        "value": "BEATRIZ L-CARMEN",
+        "confidence": 88.21356201171875,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 88.2% confidence"
+      },
+      {
+        "field_name": "09/11/2022",
+        "value": "11/2032",
+        "confidence": 84.53187561035156,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 84.5% confidence"
+      },
+      {
+        "field_name": "APELLIDOS",
+        "value": "GRATE ROI ALBARRAN",
+        "confidence": 89.80486297607422,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 89.8% confidence"
+      },
+      {
+        "field_name": "V",
+        "value": "13.746,461",
+        "confidence": 92.34512329101562,
+        "source": "textract_key_value_pair",
+        "reason": "Extracted from Textract key-value pair with 92.3% confidence"
+      },
+      {
+        "field_name": "Diagnosis Code",
+        "value": [
+          "M79.672",
+          "G57-62",
+          "R26.2",
+          "N/A"
+        ],
+        "confidence": 99.853515625,
+        "source": "textract_table_extraction_Diagnosis_Code_Table_table_2",
+        "reason": "Extracted column 'Diagnosis Code' from Diagnosis_Code_Table table with 99.9% confidence"
+      },
+      {
+        "field_name": "Description of Services, DME and Supplies",
+        "value": [
+          "N/A",
+          "One Tall Preumation CAM",
+          "N/A",
+          "Walker"
+        ],
+        "confidence": 99.853515625,
+        "source": "textract_table_extraction_Diagnosis_Code_Table_table_2",
+        "reason": "Extracted column 'Description of Services, DME and Supplies' from Diagnosis_Code_Table table with 99.9% confidence"
+      },
+      {
+        "field_name": "Time Required",
+        "value": [
+          "N/A",
+          "3 Months",
+          "N/A",
+          "N/A"
+        ],
+        "confidence": 99.853515625,
+        "source": "textract_table_extraction_Diagnosis_Code_Table_table_2",
+        "reason": "Extracted column 'Time Required' from Diagnosis_Code_Table table with 99.9% confidence"
+      },
+      {
+        "field_name": "Frequency or Units",
+        "value": [
+          "One",
+          "N/A",
+          "N/A",
+          "N/A"
+        ],
+        "confidence": 99.853515625,
+        "source": "textract_table_extraction_Diagnosis_Code_Table_table_2",
+        "reason": "Extracted column 'Frequency or Units' from Diagnosis_Code_Table table with 99.9% confidence"
+      }
+    ],
+    "Clinical": {}
+  },
+  "raw_textract_data": {
+    "tables": [
+      {
+        "rows": [
+          [
+            "Ankle (cm)",
+            "Wrist (cm)",
+            "Waist (cm)"
+          ],
+          [
+            "Calf (cm)",
+            "Palm (cm)",
+            "Knee (cm)"
+          ],
+          [
+            "Thigh (cm)",
+            "Other (Must specify)",
+            "(cm)"
+          ]
+        ],
+        "confidence": 79.8828125,
+        "page": 1
+      },
+      {
+        "rows": [
+          [
+            "Patient",
+            "N/A",
+            "Prescribing Provider",
+            "Servicing Provider"
+          ],
+          [
+            "Beneficiary Name, Craterol Albarram Beatriz",
+            "Carmen",
+            "Provider Name CHIN, APRIL",
+            "Provider Name"
+          ],
+          [
+            "DCID Number",
+            "N/A",
+            "2495300 Provider Number NPI 1740467208",
+            "Provider Number NPI"
+          ],
+          [
+            "Address City, State, Zip",
+            "N/A",
+            "Address City, State, Zip 3020 14ths! NW INASHINGTON DC 20009",
+            "Address City, State, Zip"
+          ],
+          [
+            "Telephone 202 807-7244 Number",
+            "DOB 4.1.75 SEX F",
+            "Telephone Number 202 469 4699",
+            "Telephone Number"
+          ],
+          [
+            "Other Health Insurance Coverage",
+            "N/A",
+            "Requested Service",
+            "Beneficiary Location"
+          ],
+          [
+            "N/A",
+            "N/A",
+            "Surgery DME",
+            "Home a"
+          ],
+          [
+            "N/A",
+            "N/A",
+            "N/A",
+            "ICF/MR"
+          ]
+        ],
+        "confidence": 95.947265625,
+        "page": 2
+      },
+      {
+        "rows": [
+          [
+            "Diagnosis Code",
+            "Procedure Code",
+            "Description of Services, DME and Supplies",
+            "Time Required",
+            "Frequency or Units",
+            "Estimated Charges"
+          ],
+          [
+            "M79.672",
+            "N/A",
+            "N/A",
+            "N/A",
+            "One",
+            "N/A"
+          ],
+          [
+            "G57-62",
+            "N/A",
+            "One Tall Preumation CAM",
+            "3 Months",
+            "N/A",
+            "N/A"
+          ],
+          [
+            "R26.2",
+            "N/A",
+            "N/A",
+            "N/A",
+            "N/A",
+            "N/A"
+          ],
+          [
+            "N/A",
+            "N/A",
+            "Walker",
+            "N/A",
+            "N/A",
+            "N/A"
+          ]
+        ],
+        "confidence": 99.853515625,
+        "page": 2
+      },
+      {
+        "rows": [
+          [
+            "Date of Birth:",
+            "04/01/1975"
+          ],
+          [
+            "Amerigroup DC #:",
+            "736585482"
+          ]
+        ],
+        "confidence": 96.6796875,
+        "page": 3
+      }
+    ],
+    "key_value_pairs": [
+      {
+        "key": "Customer Waiting",
+        "value": "",
+        "confidence": 90.40351104736328,
+        "page": 1
+      },
+      {
+        "key": "DOB",
+        "value": "04/01/1975",
+        "confidence": 97.6723403930664,
+        "page": 1
+      },
+      {
+        "key": "(Check box)",
+        "value": "",
+        "confidence": 50.77949905395508,
+        "page": 1
+      },
+      {
+        "key": "Item # (If known)",
+        "value": "",
+        "confidence": 87.0877685546875,
+        "page": 1
+      },
+      {
+        "key": "State",
+        "value": "DC",
+        "confidence": 94.41909790039062,
+        "page": 1
+      },
+      {
+        "key": "Insurance ID",
+        "value": "",
+        "confidence": 89.74600982666016,
+        "page": 1
+      },
+      {
+        "key": "Zip",
+        "value": "20011",
+        "confidence": 93.79426574707031,
+        "page": 1
+      },
+      {
+        "key": "Other Comments:",
+        "value": "",
+        "confidence": 89.7238540649414,
+        "page": 1
+      },
+      {
+        "key": "Date",
+        "value": "01/13/26",
+        "confidence": 89.57892608642578,
+        "page": 1
+      },
+      {
+        "key": "CSR Initials",
+        "value": "CHR",
+        "confidence": 93.22196960449219,
+        "page": 1
+      },
+      {
+        "key": "Address",
+        "value": "4027 13th ST NW APT # 103",
+        "confidence": 94.20769500732422,
+        "page": 1
+      },
+      {
+        "key": "Primary Insurance Payor",
+        "value": "",
+        "confidence": 87.3255615234375,
+        "page": 1
+      },
+      {
+        "key": "Color Preference",
+        "value": "",
+        "confidence": 89.56088256835938,
+        "page": 1
+      },
+      {
+        "key": "City",
+        "value": "Washington",
+        "confidence": 94.12132263183594,
+        "page": 1
+      },
+      {
+        "key": "Item Size (If known)",
+        "value": "",
+        "confidence": 89.742431640625,
+        "page": 1
+      },
+      {
+        "key": "Secondary Insurance Payor",
+        "value": "",
+        "confidence": 89.68580627441406,
+        "page": 1
+      },
+      {
+        "key": "Phone Number",
+        "value": "202 807 7244",
+        "confidence": 93.92277526855469,
+        "page": 1
+      },
+      {
+        "key": "Palm",
+        "value": "",
+        "confidence": 85.77507019042969,
+        "page": 1
+      },
+      {
+        "key": "Insurance ID",
+        "value": "",
+        "confidence": 89.66569519042969,
+        "page": 1
+      },
+      {
+        "key": "Ankle",
+        "value": "(cm)",
+        "confidence": 77.07940673828125,
+        "page": 1
+      },
+      {
+        "key": "Wrist",
+        "value": "(cm)",
+        "confidence": 72.66539001464844,
+        "page": 1
+      },
+      {
+        "key": "Thigh",
+        "value": "(cm)",
+        "confidence": 76.11640930175781,
+        "page": 1
+      },
+      {
+        "key": "(T)",
+        "value": "202.726.3100",
+        "confidence": 73.17672729492188,
+        "page": 1
+      },
+      {
+        "key": "(F)",
+        "value": "202.291.5259",
+        "confidence": 73.0080795288086,
+        "page": 1
+      },
+      {
+        "key": "(cm)",
+        "value": "",
+        "confidence": 80.0,
+        "page": 1
+      },
+      {
+        "key": "Other (Must specify)",
+        "value": "(cm)",
+        "confidence": 76.07833862304688,
+        "page": 1
+      },
+      {
+        "key": "Waist",
+        "value": "(cm)",
+        "confidence": 76.77534484863281,
+        "page": 1
+      },
+      {
+        "key": "Knee",
+        "value": "(cm)",
+        "confidence": 77.78346252441406,
+        "page": 1
+      },
+      {
+        "key": "Calf",
+        "value": "(cm)",
+        "confidence": 76.9355697631836,
+        "page": 1
+      },
+      {
+        "key": "01",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "02",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "03",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "04",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "07",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "08",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "09",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "10",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "11",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "12",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "13",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "14",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "15",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "16",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "R",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "L",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "I",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "A",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "B",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "C",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "D",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "E",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "F",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "G",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "H",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "I",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "G",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "H",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "T",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "R",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "Q",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "O",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "E",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "F",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "T",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "17",
+        "value": "",
+        "confidence": 100.0,
+        "page": 2
+      },
+      {
+        "key": "Q2",
+        "value": "",
+        "confidence": 81.71399688720703,
+        "page": 2
+      },
+      {
+        "key": "05",
+        "value": "",
+        "confidence": 93.29803466796875,
+        "page": 2
+      },
+      {
+        "key": "OG",
+        "value": "",
+        "confidence": 85.40083312988281,
+        "page": 2
+      },
+      {
+        "key": "Q4",
+        "value": "",
+        "confidence": 82.71076965332031,
+        "page": 2
+      },
+      {
+        "key": "Q3",
+        "value": "",
+        "confidence": 77.49935150146484,
+        "page": 2
+      },
+      {
+        "key": "LINGUAL",
+        "value": "",
+        "confidence": 92.92342376708984,
+        "page": 2
+      },
+      {
+        "key": "LINGUAL",
+        "value": "",
+        "confidence": 89.5626220703125,
+        "page": 2
+      },
+      {
+        "key": "T",
+        "value": "32 31",
+        "confidence": 62.88606643676758,
+        "page": 2
+      },
+      {
+        "key": "FACIAL",
+        "value": "",
+        "confidence": 88.33654022216797,
+        "page": 2
+      },
+      {
+        "key": "K PRIMARY 20 19",
+        "value": "",
+        "confidence": 65.82708740234375,
+        "page": 2
+      },
+      {
+        "key": "L",
+        "value": "22 21",
+        "confidence": 57.75480270385742,
+        "page": 2
+      },
+      {
+        "key": "Provider Number NPI",
+        "value": "",
+        "confidence": 68.27347564697266,
+        "page": 2
+      },
+      {
+        "key": "Provider Name",
+        "value": "2495300 CHIN, APRIL 1740467208",
+        "confidence": 67.25725555419922,
+        "page": 2
+      },
+      {
+        "key": "Address City, State, Zip",
+        "value": "3020 14ths! NW INASHINGTON DC 20009",
+        "confidence": 91.93111419677734,
+        "page": 2
+      },
+      {
+        "key": "SEX",
+        "value": "F",
+        "confidence": 88.3888931274414,
+        "page": 2
+      },
+      {
+        "key": "Telephone Number",
+        "value": "202 807-7244",
+        "confidence": 93.3991470336914,
+        "page": 2
+      },
+      {
+        "key": "Home",
+        "value": "",
+        "confidence": 91.76327514648438,
+        "page": 2
+      },
+      {
+        "key": "Provider Number",
+        "value": "",
+        "confidence": 88.2094955444336,
+        "page": 2
+      },
+      {
+        "key": "DCID Number",
+        "value": "",
+        "confidence": 88.71194458007812,
+        "page": 2
+      },
+      {
+        "key": "Justification",
+        "value": "LEFT Fort PAIN DIFFICULTY WACKING Moxtons NEUROMA LEFT Noot For Dental Use only",
+        "confidence": 84.21302795410156,
+        "page": 2
+      },
+      {
+        "key": "NPI",
+        "value": "",
+        "confidence": 89.04254150390625,
+        "page": 2
+      },
+      {
+        "key": "Address City, State, Zip",
+        "value": "",
+        "confidence": 88.48041534423828,
+        "page": 2
+      },
+      {
+        "key": "Address City, State, Zip",
+        "value": "",
+        "confidence": 90.88047790527344,
+        "page": 2
+      },
+      {
+        "key": "DOB",
+        "value": "4.1.75",
+        "confidence": 93.29418182373047,
+        "page": 2
+      },
+      {
+        "key": "Discharge Date:",
+        "value": "",
+        "confidence": 89.72913360595703,
+        "page": 2
+      },
+      {
+        "key": "Beneficiary Name,",
+        "value": "Craterol Albarram Beatriz Carmen",
+        "confidence": 89.99613952636719,
+        "page": 2
+      },
+      {
+        "key": "Telephone Number",
+        "value": "",
+        "confidence": 88.37039184570312,
+        "page": 2
+      },
+      {
+        "key": "DATE",
+        "value": "",
+        "confidence": 87.7126693725586,
+        "page": 2
+      },
+      {
+        "key": "Provider Name",
+        "value": "",
+        "confidence": 89.50840759277344,
+        "page": 2
+      },
+      {
+        "key": "DATE",
+        "value": "1/12/26",
+        "confidence": 86.2026596069336,
+        "page": 2
+      },
+      {
+        "key": "Telephone Number",
+        "value": "202 469 4699 Requested Service",
+        "confidence": 80.0,
+        "page": 2
+      },
+      {
+        "key": "ON",
+        "value": "1/12/26",
+        "confidence": 40.780181884765625,
+        "page": 2
+      },
+      {
+        "key": "March",
+        "value": "2017",
+        "confidence": 70.52848815917969,
+        "page": 2
+      },
+      {
+        "key": "FACIAL",
+        "value": "",
+        "confidence": 43.29561996459961,
+        "page": 2
+      },
+      {
+        "key": "DME",
+        "value": "",
+        "confidence": 89.55632019042969,
+        "page": 2
+      },
+      {
+        "key": "Eyewear",
+        "value": "",
+        "confidence": 91.09676361083984,
+        "page": 2
+      },
+      {
+        "key": "Other Health Insurance Coverage",
+        "value": "",
+        "confidence": 88.857666015625,
+        "page": 2
+      },
+      {
+        "key": "I CERTIFY/THAT THIS PATIENT HAD A FACE-TO-FACE ENCOUNTER WITH",
+        "value": "DR APRIL CHIN",
+        "confidence": 80.0,
+        "page": 2
+      },
+      {
+        "key": "Hospice",
+        "value": "",
+        "confidence": 90.83255004882812,
+        "page": 2
+      },
+      {
+        "key": "Surgery",
+        "value": "",
+        "confidence": 90.47602081298828,
+        "page": 2
+      },
+      {
+        "key": "Hospital",
+        "value": "",
+        "confidence": 94.25194549560547,
+        "page": 2
+      },
+      {
+        "key": "Dental",
+        "value": "",
+        "confidence": 92.63674926757812,
+        "page": 2
+      },
+      {
+        "key": "ICF/MR",
+        "value": "",
+        "confidence": 93.63694763183594,
+        "page": 2
+      },
+      {
+        "key": "Pharmacy",
+        "value": "",
+        "confidence": 91.9762191772461,
+        "page": 2
+      },
+      {
+        "key": "Medical",
+        "value": "",
+        "confidence": 92.56608581542969,
+        "page": 2
+      },
+      {
+        "key": "Other",
+        "value": "",
+        "confidence": 88.88365173339844,
+        "page": 2
+      },
+      {
+        "key": "Nursing Home",
+        "value": "",
+        "confidence": 95.11643981933594,
+        "page": 2
+      },
+      {
+        "key": "Director",
+        "value": "",
+        "confidence": 97.95166778564453,
+        "page": 3
+      },
+      {
+        "key": "DIGIONAR",
+        "value": "",
+        "confidence": 73.66018676757812,
+        "page": 3
+      },
+      {
+        "key": "Primary Care Provider (PCP):",
+        "value": "A. Hayashi",
+        "confidence": 94.81385040283203,
+        "page": 3
+      },
+      {
+        "key": "PCP Telephone #:",
+        "value": "202-483-8196",
+        "confidence": 94.90708923339844,
+        "page": 3
+      },
+      {
+        "key": "Primary Dental Provider (PDP):",
+        "value": "Naima Kiburi",
+        "confidence": 95.18766784667969,
+        "page": 3
+      },
+      {
+        "key": "PDP Telephone #:",
+        "value": "844-796-2797",
+        "confidence": 94.81295013427734,
+        "page": 3
+      },
+      {
+        "key": "Vision:",
+        "value": "833-554-1012",
+        "confidence": 94.7621841430664,
+        "page": 3
+      },
+      {
+        "key": "DC Healthcare Alliance Program Number:",
+        "value": "79463884",
+        "confidence": 93.78949737548828,
+        "page": 3
+      },
+      {
+        "key": "RxGRP:",
+        "value": "RX8489",
+        "confidence": 91.47317504882812,
+        "page": 3
+      },
+      {
+        "key": "Amerigroup DC #:",
+        "value": "736585482",
+        "confidence": 95.15242767333984,
+        "page": 3
+      },
+      {
+        "key": "RxPCN:",
+        "value": "FC;",
+        "confidence": 89.04561614990234,
+        "page": 3
+      },
+      {
+        "key": "Enrollee Name:",
+        "value": "Beatriz D Graterol Albarran",
+        "confidence": 94.87308502197266,
+        "page": 3
+      },
+      {
+        "key": "Date of Birth:",
+        "value": "04/01/1975",
+        "confidence": 95.34681701660156,
+        "page": 3
+      },
+      {
+        "key": "Dental:",
+        "value": "833-554-1012",
+        "confidence": 94.4525146484375,
+        "page": 3
+      },
+      {
+        "key": "Effective Date:",
+        "value": "08/01/2024",
+        "confidence": 95.21292114257812,
+        "page": 3
+      },
+      {
+        "key": "RxBIN:",
+        "value": "020107;",
+        "confidence": 89.53115844726562,
+        "page": 3
+      },
+      {
+        "key": "Beat-12",
+        "value": "Ga",
+        "confidence": 83.56987762451172,
+        "page": 3
+      },
+      {
+        "key": "NOMBRES",
+        "value": "BEATRIZ L-CARMEN",
+        "confidence": 88.21356201171875,
+        "page": 3
+      },
+      {
+        "key": "09/11/2022",
+        "value": "11/2032",
+        "confidence": 84.53187561035156,
+        "page": 3
+      },
+      {
+        "key": "APELLIDOS",
+        "value": "GRATE ROI ALBARRAN",
+        "confidence": 89.80486297607422,
+        "page": 3
+      },
+      {
+        "key": "V",
+        "value": "13.746,461",
+        "confidence": 92.34512329101562,
+        "page": 3
+      },
+      {
+        "key": "Gustavo Vizoalno",
+        "value": "",
+        "confidence": 48.14090347290039,
+        "page": 3
+      }
+    ],
+    "checkboxes": [
+      {
+        "field_label": "Customer Waiting",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 71.533203125,
+        "page": 1
+      },
+      {
+        "field_label": "a",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 63.525390625,
+        "page": 2
+      },
+      {
+        "field_label": "Charges",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 62.939453125,
+        "page": 2
+      },
+      {
+        "field_label": "a",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 62.646484375,
+        "page": 2
+      },
+      {
+        "field_label": "Nursing",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 61.181640625,
+        "page": 2
+      },
+      {
+        "field_label": "Required",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 61.03515625,
+        "page": 2
+      },
+      {
+        "field_label": "ICF/MR",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 60.7421875,
+        "page": 2
+      },
+      {
+        "field_label": "Service",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 59.033203125,
+        "page": 2
+      },
+      {
+        "field_label": "Requested",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 58.447265625,
+        "page": 2
+      },
+      {
+        "field_label": "Service",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 57.958984375,
+        "page": 2
+      },
+      {
+        "field_label": "Requested",
+        "selection_status": "NOT_SELECTED",
+        "is_selected": false,
+        "confidence": 56.0546875,
+        "page": 2
+      },
+      {
+        "field_label": "Home",
+        "selection_status": "SELECTED",
+        "is_selected": true,
+        "confidence": 52.24609375,
+        "page": 2
+      },
+      {
+        "field_label": "a",
+        "selection_status": "SELECTED",
+        "is_selected": true,
+        "confidence": 48.5107421875,
+        "page": 2
+      }
+    ],
+    "signatures": [
+      {
+        "id": "a4e3bc64-d253-42aa-8b25-02fda8a42632",
+        "confidence": 61.036861419677734,
+        "page": 1,
+        "geometry": {
+          "BoundingBox": {
+            "Width": 0.049514006823301315,
+            "Height": 0.014969384297728539,
+            "Left": 0.6143286824226379,
+            "Top": 0.841439425945282
+          },
+          "Polygon": [
+            {
+              "X": 0.6143287420272827,
+              "Y": 0.8414394855499268
+            },
+            {
+              "X": 0.6638426780700684,
+              "Y": 0.841439425945282
+            },
+            {
+              "X": 0.6638426184654236,
+              "Y": 0.8564086556434631
+            },
+            {
+              "X": 0.6143286824226379,
+              "Y": 0.8564087748527527
+            }
+          ]
+        }
+      },
+      {
+        "id": "9670efaf-9e37-4d3f-90eb-d04a3f1b46ca",
+        "confidence": 12.960360527038574,
+        "page": 2,
+        "geometry": {
+          "BoundingBox": {
+            "Width": 0.13731543719768524,
+            "Height": 0.05391811579465866,
+            "Left": 0.3352122902870178,
+            "Top": 0.5247596502304077
+          },
+          "Polygon": [
+            {
+              "X": 0.3352126181125641,
+              "Y": 0.5247626304626465
+            },
+            {
+              "X": 0.47252771258354187,
+              "Y": 0.5247596502304077
+            },
+            {
+              "X": 0.47252732515335083,
+              "Y": 0.5786749124526978
+            },
+            {
+              "X": 0.3352122902870178,
+              "Y": 0.578677773475647
+            }
+          ]
+        }
+      },
+      {
+        "id": "a9de422f-24cc-4b71-83d3-41ab6f2265bc",
+        "confidence": 40.21851348876953,
+        "page": 2,
+        "geometry": {
+          "BoundingBox": {
+            "Width": 0.36620888113975525,
+            "Height": 0.08657621592283249,
+            "Left": 0.044044069945812225,
+            "Top": 0.6837186217308044
+          },
+          "Polygon": [
+            {
+              "X": 0.04404447600245476,
+              "Y": 0.6837256550788879
+            },
+            {
+              "X": 0.41025295853614807,
+              "Y": 0.6837186217308044
+            },
+            {
+              "X": 0.4102523624897003,
+              "Y": 0.770288348197937
+            },
+            {
+              "X": 0.044044069945812225,
+              "Y": 0.7702948451042175
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
